@@ -66,34 +66,34 @@ nav {
 .brand {
   display: flex;
   align-items: center;
+  gap: 12px;
   flex-shrink: 0;
 }
 
 .hotel-logo {
-  display: block;
-  width: 190px;
-  height: 65px;
-  max-width: 100%;
+  width: 58px;
+  height: 58px;
   object-fit: contain;
-  object-position: left center;
+  display: block;
+  flex-shrink: 0;
 }
 
-@media (max-width: 700px) {
-  .hotel-logo {
-    width: 145px;
-    height: 50px;
-  }
-
-  nav {
-    width: 92%;
-    gap: 10px;
-  }
-
-  .navlinks {
-    gap: 12px;
-  }
+.brand-name {
+  font-family: 'Playfair Display';
+  font-size: 17px;
+  letter-spacing: 1.3px;
+  color: white;
+  white-space: nowrap;
 }
 
+.brand-name small {
+  display: block;
+  font-family: 'DM Sans';
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: #e2c98e;
+  margin-top: 4px;
+}
 .navlinks {
   display: flex;
   gap: 24px;
@@ -367,13 +367,18 @@ main {
 <header class="hero" id="home">
 
 <nav>
-  <div class="brand">
-    <img
-      class="hotel-logo"
-      src="logo.PNG"
-      alt="Lembah Ciater Resort"
-    >
+<div class="brand">
+  <img
+    class="hotel-logo"
+    src="logo.PNG"
+    alt="Logo Lembah Ciater Resort"
+  >
+
+  <div class="brand-name">
+    LEMBAH CIATER RESORT
+    <small>MANAGED BY SAHID</small>
   </div>
+</div>
 
   <div class="navlinks">
     <a href="#home">Home</a>
@@ -386,10 +391,10 @@ main {
 <div class="hero-copy"><div class="eyebrow">A taste of the highlands</div><h1>Food &amp; Beverage<br><span>Menu</span></h1><p>Good food, great mood. Enjoy your dining experience.</p><div class="hero-rule"></div></div>
 </header>
 <main id="menu"><section class="menu-panel"><div class="intro"><h2>Our Menu</h2><p>Freshly prepared for your enjoyable stay</p></div><div class="menu-grid" id="menuGrid"></div><div class="note">Enjoy all the food and drinks!</div></section></main>
-<section class="contact" id="contact"><h2>We'd Love to Serve You</h2><p>For reservations and orders, please contact our team.</p>
-  
+
 <section class="contact" id="contact">
-  <h2>Contact Us</h2>
+  <h2>We'd Love to Serve You</h2>
+  <p>For reservations and orders, please contact our team.</p>
 
   <div class="contact-row">
     <a href="https://wa.me/6285320092238" target="_blank">
@@ -403,11 +408,13 @@ main {
 
   <div class="social">
     Instagram:
-    <a href="https://instagram.com/lembahciaterresort" target="_blank">
+    <a href="https://instagram.com/lembahciaterresort"
+       target="_blank">
       @lembahciaterresort
     </a>
   </div>
 </section>
+
   
 <footer class="foot">LEMBAH CIATER RESORT &nbsp; • &nbsp; MANAGED BY SAHID</footer>
 <script>
