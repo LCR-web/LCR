@@ -224,6 +224,23 @@ main {
 .item-name {
   line-height: 1.35;
 }
+.subcategory-title {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--forest2);
+  margin: 17px 0 5px;
+  letter-spacing: .3px;
+}
+
+.star-divider {
+  text-align: center;
+  color: var(--gold);
+  letter-spacing: 4px;
+  font-size: 14px;
+  padding: 10px 0;
+  border-bottom: 1px solid #e8dfd0;
+}
 
 .price {
   white-space: nowrap;
@@ -459,7 +476,7 @@ const categories = [
     ['Pasta Aglio Olio', '41900.31'],
     ['Pasta Carbonara', '45300.78'],
     ['Pasta Bolognise', '45300.78'],
-    ['Breaded Chicken Cutlets', '45454.55']
+    ['Breaded Chicken Cutlets', '45454.55'],
     ['Fish & Chips', '45454.55'],
   ]],
 
@@ -490,34 +507,113 @@ const categories = [
     ['Teh Tawar', '12396.69'],
     ['Susu Coklat/Vanilla', '15100.93'],
   ]],
-
  ['Juices & Traditional Drinks', [
   ['Fresh Juice', [
-    ['Juice Strawberry', '27100.62'],
-    ['Juice Nanas', '24793.39'],
-    ['Juice Alpukat', '24793.39'],
-    ['Juice Melon', '24793.39'],
-    ['Juice Semangka', '24793.39']
+    ['Juice Strawberry', '2700'],
+    ['Juice Nanas', '2500'],
+    ['Juice Alpukat', '2500'],
+    ['Juice Melon', '2500'],
+    ['Juice Semangka', '2500']
   ]],
   ['Chilled Juice', [
-    ['Juice Jambu Guava', '19100.39'],
-    ['Juice Orange', '19100.16'],
-    ['Juice Mangga', '19100.39']
+    ['Juice Jambu Guava', '1900'],
+    ['Juice Orange', '1900'],
+    ['Juice Mangga', '1900']
   ]],
-  ['★ ★ ★ ★ ★', [
-    ['Bandrek & Bajigur', '17100.93'],
-  ]]
-
-]]
-
+  ['★ ★ ★ ★ ★'],
+  ['Bandrek Susu', '1700'],
+  ['Bajigur', '1700']
+]],
 ];
   
+// FORMAT HARGA
 const fmt = n => {
-  return Math.round(Number(n) / 1000) + 'K';
+  const value = Number(n);
+
+  if (!Number.isFinite(value)) return '';
+
+  // Mendukung format 2700 = 27K
+  // Juga tetap mendukung format lama 27000 = 27K
+  return Math.round(value >= 10000 ? value / 1000 : value / 100) + 'K';
 };
+
 const grid = document.getElementById('menuGrid');
 
+// RENDER MENU
+categories.forEach(([name, items]) => {
+
+  const section = document.createElement('section');
+  section.className = 'category';
+
+  const h = document.createElement('h3');
+  h.textContent = name;
+
+  section.appendChild(h);
+
+  items.forEach(entry => {
+
+    // CEK SUBKATEGORI
+    if (Array.isArray(entry[1])) {
+
+      const subTitle = document.createElement('h4');
+      subTitle.className = 'subcategory-title';
+      subTitle.textContent = entry[0];
+
+      section.appendChild(subTitle);
+
+      entry[1].forEach(subItem => {
+        renderItem(section, subItem);
+      });
+
+    } else {
+
+      renderItem(section, entry);
+
+    }
+
+  });
+
+  grid.appendChild(section);
+
+});
+
+
+// FUNGSI MENAMPILKAN ITEM
+function renderItem(section, entry) {
+
+  const item = entry[0];
+  const price = entry[1];
+
+  // BARIS BINTANG TANPA HARGA
+  if (item.includes('★')) {
+
+    const star = document.createElement('div');
+    star.className = 'star-divider';
+    star.textContent = item;
+
+    section.appendChild(star);
+    return;
+
+  }
+
+  const row = document.createElement('div');
+  row.className = 'item';
+
+  const nm = document.createElement('span');
+  nm.className = 'item-name';
+  nm.textContent = item;
+
+  const pr = document.createElement('span');
+  pr.className = 'price';
+
+  pr.textContent = price !== undefined
+    ? 'Rp ' + fmt(price)
+    : '';
+
+  row.append(nm, pr);
+
+  section.appendChild(row);
+}
   
-categories.forEach(([name,items])=>{const section=document.createElement('section');section.className='category';const h=document.createElement('h3');h.textContent=name;section.appendChild(h);items.forEach(([item,price])=>{const row=document.createElement('div');row.className='item';const nm=document.createElement('span');nm.className='item-name';nm.textContent=item;const pr=document.createElement('span');pr.className='price';pr.textContent='Rp '+fmt(price);row.append(nm,pr);section.appendChild(row)});grid.appendChild(section)});
 </script>
 </body></html>
